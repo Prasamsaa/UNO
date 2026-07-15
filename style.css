@@ -1,0 +1,341 @@
+:root {
+    --bg-dark: #050505;
+    --text-main: #ffffff;
+    --text-muted: #b0b0b0;
+    
+    --uno-red: #ff3344;
+    --uno-blue: #3388ff;
+    --uno-green: #22cc44;
+    --uno-yellow: #ffcc00;
+    --uno-wild: #1a1a1a;
+
+    --card-bg: rgba(20, 20, 25, 0.6);
+    --card-border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+/* Background Particles */
+.particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: -1;
+    background: 
+        radial-gradient(circle at 15% 50%, rgba(255, 51, 68, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(51, 136, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(34, 204, 68, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 80% 90%, rgba(255, 204, 0, 0.08) 0%, transparent 40%);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.animate-title {
+    font-size: 5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--uno-red), var(--uno-yellow), var(--uno-green), var(--uno-blue));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 6s ease infinite;
+}
+
+.animate-subtitle {
+    font-size: 1.3rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin-top: 1rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1s forwards;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.scroll-indicator .arrow {
+    font-size: 1.5rem;
+    animation: bounce 2s infinite;
+}
+
+/* Sections */
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: var(--uno-red);
+    border-radius: 2px;
+}
+
+.section-desc {
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+.stagger-section {
+    padding: 6rem 0;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stagger-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Boxes & Layouts */
+.content-box {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.setup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.setup-step {
+    text-align: center;
+}
+
+.step-num {
+    font-size: 3rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.1);
+    margin-bottom: -10px;
+}
+
+/* Mechanics Grid (Glassmorphism & Tilt) */
+.mechanics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.mechanic-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    transition: box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+}
+
+.mechanic-card:hover {
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    border-color: rgba(255,255,255,0.2);
+}
+
+.mechanic-card .icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    transform: translateZ(30px);
+}
+
+.mechanic-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--uno-yellow);
+    transform: translateZ(20px);
+}
+
+.mechanic-card p {
+    color: var(--text-muted);
+    transform: translateZ(10px);
+}
+
+/* 3D Flip UNO Cards */
+.uno-cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.uno-card {
+    width: 200px;
+    height: 300px;
+    background-color: transparent;
+    border-radius: 15px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+}
+
+.uno-card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    border: 8px solid #fff;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+.card-front {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 2px 2px 0 #000;
+    text-transform: uppercase;
+}
+
+.card-back {
+    background: #111 !important;
+    transform: rotateY(180deg);
+    border-color: #333;
+    font-size: 0.9rem;
+    color: #ddd;
+    flex-direction: column;
+}
+
+.card-back p { margin-top: 10px; }
+.card-back strong { color: var(--uno-yellow); font-size: 1.1rem; }
+
+.uno-blue .card-front { background: var(--uno-blue); }
+.uno-red .card-front { background: var(--uno-red); }
+.uno-wild .card-front { background: var(--uno-wild); border-color: #555; }
+
+/* Scoring Table */
+.flex-box {
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+}
+
+.text-side {
+    flex: 1;
+}
+
+.points-table {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.point-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.point-row.highlight-row {
+    background: rgba(255, 51, 68, 0.15);
+    border: 1px solid var(--uno-red);
+    color: #fff;
+    font-weight: 800;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@media (max-width: 900px) {
+    .flex-box { flex-direction: column; }
+    .animate-title { font-size: 3rem; }
+}
